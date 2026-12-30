@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>酸辣美食 | 黔 · 山水食记</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Microsoft Yahei","PingFang SC",sans-serif;color:#14231e;background:#f6f3ea;line-height:1.75}
+a{text-decoration:none;color:inherit}
+header{position:sticky;top:0;z-index:100;background:rgba(246,243,234,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(20,35,30,.12)}
+.header-inner{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(150deg,#0d3b31,#2f9b82);color:#f6f3ea;display:flex;align-items:center;justify-content:center;font-family:"Songti SC",serif;font-weight:700;font-size:19px}
+.brand-txt strong{font-size:17px;font-family:"Songti SC",serif;letter-spacing:.06em}
+.brand-txt em{display:block;font-style:normal;font-size:10px;letter-spacing:.22em;color:#3c4b44;opacity:.7;line-height:1}
+nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+nav a{padding:7px 14px;border-radius:999px;font-size:14px;color:#3c4b44;transition:.22s}
+nav a:hover{background:rgba(31,111,92,.1);color:#0d3b31}
+nav a.active{background:#0d3b31;color:#f6f3ea}
+
+.page-head{max-width:1180px;margin:0 auto;padding:52px 20px 8px}
+.eyebrow{display:inline-block;font-size:11.5px;letter-spacing:.26em;color:#1f6f5c;margin-bottom:10px}
+.eyebrow::before{content:"";display:inline-block;width:24px;height:1px;background:#1f6f5c;vertical-align:middle;margin-right:8px;opacity:.7}
+.page-head h1{font-family:"Songti SC","SimSun",serif;font-size:36px;font-weight:700}
+.page-head p{color:#3c4b44;font-size:14.5px;margin-top:8px;max-width:640px}
+
+.list{max-width:1180px;margin:0 auto;padding:26px 20px 10px}
+.dish{display:grid;grid-template-columns:1fr 1fr;gap:0;background:#fffdf7;border:1px solid rgba(20,35,30,.12);border-radius:20px;overflow:hidden;margin-bottom:22px;transition:.3s}
+.dish:hover{box-shadow:0 26px 46px -32px rgba(13,59,49,.75);border-color:#2f9b82}
+.dish .pic{min-height:320px;overflow:hidden}
+.dish .pic img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.dish:hover .pic img{transform:scale(1.05)}
+.dish .txt{padding:34px 36px;display:flex;flex-direction:column;justify-content:center}
+.dish .idx{font-family:"Songti SC",serif;font-size:13px;letter-spacing:.24em;color:#c0952f}
+.dish h3{font-family:"Songti SC",serif;font-size:26px;margin:6px 0 4px}
+.dish .where{font-size:12.5px;color:#7a8781;letter-spacing:.06em}
+.dish p{font-size:14px;color:#3c4b44;margin-top:14px;line-height:1.9}
+.dish .tips{margin-top:16px;font-size:12.5px;color:#1f6f5c;background:rgba(31,111,92,.08);padding:8px 14px;border-radius:10px;display:inline-block;align-self:flex-start}
+.dish.rev .pic{order:2}
+
+.snacks{max-width:1180px;margin:0 auto;padding:26px 20px 10px}
+.snacks h2{font-family:"Songti SC",serif;font-size:26px}
+.snack-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.snack{background:#fffdf7;border:1px solid rgba(20,35,30,.12);border-radius:14px;padding:20px 22px;transition:.28s}
+.snack:hover{transform:translateY(-4px);border-color:#2f9b82;box-shadow:0 18px 32px -26px rgba(13,59,49,.8)}
+.snack strong{font-family:"Songti SC",serif;font-size:17px;display:block}
+.snack em{font-style:normal;font-size:12px;color:#c0952f;letter-spacing:.1em}
+.snack p{font-size:13px;color:#3c4b44;margin-top:8px}
+
+.pager{max-width:1180px;margin:0 auto;padding:36px 20px 56px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pager a{display:flex;align-items:center;gap:14px;background:#fffdf7;border:1px solid rgba(20,35,30,.12);border-radius:16px;padding:18px 20px;transition:.28s}
+.pager a:hover{border-color:#2f9b82;transform:translateY(-3px);box-shadow:0 16px 30px -20px rgba(13,59,49,.7)}
+.pager .arrow{font-size:20px;color:#1f6f5c;line-height:1}
+.pager .p-txt{display:flex;flex-direction:column;line-height:1.5}
+.pager .p-txt em{font-style:normal;font-size:11.5px;letter-spacing:.18em;color:#7a8781}
+.pager .p-txt strong{font-family:"Songti SC",serif;font-size:16px}
+.pager .next{justify-content:flex-end;text-align:right}
+
+footer{background:#0d3b31;color:rgba(246,243,234,.8);padding:34px 0 24px}
+.footer-in{max-width:1180px;margin:0 auto;padding:0 20px;display:flex;gap:26px;flex-wrap:wrap;justify-content:space-between}
+.footer-in div{max-width:280px}
+.footer-in strong{display:block;color:#f6f3ea;font-family:"Songti SC",serif;font-size:16px;margin-bottom:8px}
+.footer-in p{font-size:12.5px;line-height:1.9}
+.copy{text-align:center;font-size:11.5px;opacity:.6;margin-top:22px;padding-top:16px;border-top:1px solid rgba(246,243,234,.14)}
+
+@media (max-width:900px){
+  nav{width:100%;margin-left:0}
+  .dish{grid-template-columns:1fr}
+  .dish .pic{min-height:230px}
+  .dish.rev .pic{order:0}
+  .dish .txt{padding:26px 24px}
+  .dish h3{font-size:22px}
+  .snack-grid{grid-template-columns:1fr}
+  .page-head h1{font-size:28px}
+}
+@media (max-width:620px){ .pager{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <a class="brand" href="index.html">
+                <div class="brand-mark">黔</div>
+                <div class="brand-txt">
+                    <strong>山水食记</strong>
+                    <em>GUIZHOU</em>
+                </div>
+            </a>
+            <nav>
+                <a href="index.html">首页</a>
+                <a href="scenery.html">山水景点</a>
+                <a href="food.html" class="active">酸辣美食</a>
+                <a href="route.html">线路推荐</a>
+                <a href="guide.html">出行攻略</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="page-head">
+        <span class="eyebrow">FLAVOR</span>
+        <h1>酸辣美食</h1>
+        <p>贵州的辣不是辣嘴，是辣得香；酸不是醋，是发酵出来的米汤酸。四道必吃，带你直接尝到精髓。</p>
+    </div>
+
+    <div class="list">
+
+        <div class="dish">
+            <div class="pic"><img src="images/suan-tang-yu.jpg" alt="凯里酸汤鱼"></div>
+            <div class="txt">
+                <span class="idx">01</span>
+                <h3>凯里酸汤鱼</h3>
+                <span class="where">黔东南 · 凯里</span>
+                <p>用米汤自然发酵出红酸汤，加番茄、木姜子提香，把鲜鱼片下锅一滚就好。汤是主角，酸得开胃、辣得回甘，吃完再涮蔬菜和米粉。</p>
+                <span class="tips">吃法：先喝汤 → 再吃鱼 → 最后煮粉</span>
+            </div>
+        </div>
+
+        <div class="dish rev">
+            <div class="pic"><img src="images/si-wa-wa.jpg" alt="丝娃娃"></div>
+            <div class="txt">
+                <span class="idx">02</span>
+                <h3>丝娃娃</h3>
+                <span class="where">贵阳 · 街头小吃</span>
+                <p>十几碟时蔬丝码在竹盘里，拿一张薄米皮自己卷菜，再浇一勺酸辣蘸水。清爽、脆生，是夏天最受欢迎的一口。</p>
+                <span class="tips">吃法：卷菜 → 灌两勺蘸水 → 一口塞满</span>
+            </div>
+        </div>
+
+        <div class="dish">
+            <div class="pic"><img src="images/chang-wang-mian.jpg" alt="肠旺面"></div>
+            <div class="txt">
+                <span class="idx">03</span>
+                <h3>肠旺面</h3>
+                <span class="where">贵阳 · 早餐首选</span>
+                <p>猪血旺配脆哨、肥肠，红油汤底，面条是特制的鸡蛋脆面。贵阳人拿它当早饭，早上八点排队是常态。</p>
+                <span class="tips">吃法：先拌开红油，趁热吃面不泡软</span>
+            </div>
+        </div>
+
+        <div class="dish rev">
+            <div class="pic"><img src="images/luo-guo.jpg" alt="烙锅"></div>
+            <div class="txt">
+                <span class="idx">04</span>
+                <h3>烙锅</h3>
+                <span class="where">贵州 · 夜市必点</span>
+                <p>一口平锅刷油，把土豆片、豆腐皮、藕片、香肠码上慢慢烙到边缘焦脆，蘸辣椒面，边烙边吃。最适合几个人围一桌消夜。</p>
+                <span class="tips">吃法：先烙土豆片，吸油又入味</span>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="snacks">
+        <h2>再补几样</h2>
+        <div class="snack-grid">
+            <div class="snack">
+                <em>ANGER</em>
+                <strong>辣子鸡</strong>
+                <p>用糍粑辣椒炒鸡块，红油厚、香味冲，配米饭最狠。</p>
+            </div>
+            <div class="snack">
+                <em>NOODLE</em>
+                <strong>花溪牛肉粉</strong>
+                <p>牛肉汤清，米粉滑，加一勺糊辣椒面才算完整。</p>
+            </div>
+            <div class="snack">
+                <em>SNACK</em>
+                <strong>豆腐圆子</strong>
+                <p>外壳炸得脆，中间是软的，蘸折耳根蘸水吃。</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="pager">
+        <a href="scenery.html">
+            <span class="arrow">←</span>
+            <div class="p-txt"><em>上一页</em><strong>山水景点</strong></div>
+        </a>
+        <a class="next" href="route.html">
+            <div class="p-txt"><em>下一页</em><strong>线路推荐</strong></div>
+            <span class="arrow">→</span>
+        </a>
+    </div>
+
+    <footer>
+        <div class="footer-in">
+            <div>
+                <strong>黔 · 山水食记</strong>
+                <p>一份关于贵州的旅游与美食指南。景点信息、门票与价格为常见区间，出行前请以景区官方公告为准。</p>
+            </div>
+            <div>
+                <strong>推荐节奏</strong>
+                <p>贵阳落地 → 安顺看瀑布 → 荔波看水 → 凯里进苗寨 → 铜仁上梵净山，顺时针一圈约 7 天。</p>
+            </div>
+            <div>
+                <strong>一句话提醒</strong>
+                <p>贵州景点之间车程长，山路多弯道；雨季备防滑鞋，苗寨住宿建议提前订。</p>
+            </div>
+        </div>
+        <div class="copy">贵州旅游美食网站 | 网页设计期末作业</div>
+    </footer>
+
+</body>
+</html>

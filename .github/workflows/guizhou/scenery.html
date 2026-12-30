@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>山水景点 | 黔 · 山水食记</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Microsoft Yahei","PingFang SC",sans-serif;color:#14231e;background:#f6f3ea;line-height:1.75}
+a{text-decoration:none;color:inherit}
+header{position:sticky;top:0;z-index:100;background:rgba(246,243,234,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(20,35,30,.12)}
+.header-inner{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(150deg,#0d3b31,#2f9b82);color:#f6f3ea;display:flex;align-items:center;justify-content:center;font-family:"Songti SC",serif;font-weight:700;font-size:19px}
+.brand-txt strong{font-size:17px;font-family:"Songti SC",serif;letter-spacing:.06em}
+.brand-txt em{display:block;font-style:normal;font-size:10px;letter-spacing:.22em;color:#3c4b44;opacity:.7;line-height:1}
+nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+nav a{padding:7px 14px;border-radius:999px;font-size:14px;color:#3c4b44;transition:.22s}
+nav a:hover{background:rgba(31,111,92,.1);color:#0d3b31}
+nav a.active{background:#0d3b31;color:#f6f3ea}
+
+.page-head{max-width:1180px;margin:0 auto;padding:52px 20px 8px}
+.eyebrow{display:inline-block;font-size:11.5px;letter-spacing:.26em;color:#1f6f5c;margin-bottom:10px}
+.eyebrow::before{content:"";display:inline-block;width:24px;height:1px;background:#1f6f5c;vertical-align:middle;margin-right:8px;opacity:.7}
+.page-head h1{font-family:"Songti SC","SimSun",serif;font-size:36px;font-weight:700}
+.page-head p{color:#3c4b44;font-size:14.5px;margin-top:8px;max-width:640px}
+
+.grid{max-width:1180px;margin:0 auto;padding:26px 20px 20px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#fffdf7;border:1px solid rgba(20,35,30,.12);border-radius:18px;overflow:hidden;transition:.3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 26px 44px -30px rgba(13,59,49,.8);border-color:#2f9b82}
+.card .pic{position:relative;height:200px;overflow:hidden}
+.card .pic img{width:100%;height:100%;object-fit:cover;transition:.55s}
+.card:hover .pic img{transform:scale(1.07)}
+.card .tag{position:absolute;left:12px;top:12px;font-size:11.5px;padding:3px 10px;border-radius:999px;background:rgba(13,59,49,.82);color:#f0d38b;backdrop-filter:blur(6px)}
+.card .body{padding:16px 18px 20px}
+.card h3{font-family:"Songti SC",serif;font-size:19px}
+.card .loc{font-size:12.5px;color:#7a8781;margin-top:2px}
+.card p{font-size:13.5px;color:#3c4b44;margin-top:10px;line-height:1.85}
+.card .info{margin-top:12px;padding-top:12px;border-top:1px dashed rgba(20,35,30,.14);font-size:12.5px;color:#1f6f5c;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+
+.pager{max-width:1180px;margin:0 auto;padding:16px 20px 56px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pager a{display:flex;align-items:center;gap:14px;background:#fffdf7;border:1px solid rgba(20,35,30,.12);border-radius:16px;padding:18px 20px;transition:.28s}
+.pager a:hover{border-color:#2f9b82;transform:translateY(-3px);box-shadow:0 16px 30px -20px rgba(13,59,49,.7)}
+.pager .arrow{font-size:20px;color:#1f6f5c;line-height:1}
+.pager .p-txt{display:flex;flex-direction:column;line-height:1.5}
+.pager .p-txt em{font-style:normal;font-size:11.5px;letter-spacing:.18em;color:#7a8781}
+.pager .p-txt strong{font-family:"Songti SC",serif;font-size:16px}
+.pager .next{justify-content:flex-end;text-align:right}
+
+footer{background:#0d3b31;color:rgba(246,243,234,.8);padding:34px 0 24px}
+.footer-in{max-width:1180px;margin:0 auto;padding:0 20px;display:flex;gap:26px;flex-wrap:wrap;justify-content:space-between}
+.footer-in div{max-width:280px}
+.footer-in strong{display:block;color:#f6f3ea;font-family:"Songti SC",serif;font-size:16px;margin-bottom:8px}
+.footer-in p{font-size:12.5px;line-height:1.9}
+.copy{text-align:center;font-size:11.5px;opacity:.6;margin-top:22px;padding-top:16px;border-top:1px solid rgba(246,243,234,.14)}
+
+@media (max-width:900px){
+  nav{width:100%;margin-left:0}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .page-head h1{font-size:28px}
+}
+@media (max-width:620px){
+  .grid{grid-template-columns:1fr}
+  .pager{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <a class="brand" href="index.html">
+                <div class="brand-mark">黔</div>
+                <div class="brand-txt">
+                    <strong>山水食记</strong>
+                    <em>GUIZHOU</em>
+                </div>
+            </a>
+            <nav>
+                <a href="index.html">首页</a>
+                <a href="scenery.html" class="active">山水景点</a>
+                <a href="food.html">酸辣美食</a>
+                <a href="route.html">线路推荐</a>
+                <a href="guide.html">出行攻略</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="page-head">
+        <span class="eyebrow">SCENERY</span>
+        <h1>山水景点</h1>
+        <p>瀑布要看黄果树，水色要看小七孔，山要上梵净山，村寨要住西江 —— 九个地方，够你把贵州走一遍。</p>
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="pic">
+                <img src="images/huangguoshu.jpg" alt="黄果树瀑布">
+                <span class="tag">安顺</span>
+            </div>
+            <div class="body">
+                <h3>黄果树瀑布</h3>
+                <div class="loc">安顺市镇宁县</div>
+                <p>亚洲最大瀑布群，主瀑高 77.8 米。可穿过水帘洞从瀑布内侧看水幕，夏季水量最壮观。</p>
+                <div class="info"><span>门票约 160 元</span><span>建议 1 天</span></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="pic">
+                <img src="images/xiaoqikong.jpg" alt="荔波小七孔">
+                <span class="tag">黔南</span>
+            </div>
+            <div class="body">
+                <h3>荔波小七孔</h3>
+                <div class="loc">黔南州荔波县</div>
+                <p>被称作「地球绿宝石」。响水河一路叠出 68 级瀑布，蓝绿色的水最出片，配七孔古桥。</p>
+                <div class="info"><span>门票约 130 元</span><span>建议 1 天</span></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="pic">
+                <img src="images/fanjingshan.jpg" alt="梵净山">
+                <span class="tag">铜仁</span>
+            </div>
+            <div class="body">
+                <h3>梵净山</h3>
+                <div class="loc">铜仁市江口县</div>
+                <p>世界自然遗产，标志是蘑菇石与红云金顶。海拔 2572 米，山顶天气变化快，云海靠运气。</p>
+                <div class="info"><span>门票约 110 元</span><span>建议 1 天</span></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="pic">
+                <img src="images/xijiang.jpg" alt="西江千户苗寨">
+                <span class="tag">黔东南</span>
+            </div>
+            <div class="body">
+                <h3>西江千户苗寨</h3>
+                <div class="loc">黔东南州雷山县</div>
+                <p>世界上最大的苗族聚居村寨，上千户吊脚楼顺山而建。夜晚灯亮起，观景台看整片山坡的灯。</p>
+                <div class="info"><span>门票约 90 元</span><span>建议 1–2 天</span></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="pic">
+                <img src="images/zhenyuan.jpg" alt="镇远古镇">
+                <span class="tag">黔东南</span>
+            </div>
+            <div class="body">
+                <h3>镇远古镇</h3>
+                <div class="loc">黔东南州镇远县</div>
+                <p>舞阳河穿城而过，两岸是青龙洞古建筑群。夜里灯影落水，比白天更好看。</p>
+                <div class="info"><span>古镇免费</span><span>建议半天</span></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="pic">
+                <img src="images/zhijin.jpg" alt="织金洞">
+                <span class="tag">毕节</span>
+            </div>
+            <div class="body">
+                <h3>织金洞</h3>
+                <div class="loc">毕节市织金县</div>
+                <p>「中国最美旅游洞穴」之首，洞内石笋石柱密集，最高处达 150 米，走完约 2 小时。</p>
+                <div class="info"><span>门票约 120 元</span><span>建议半天</span></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="pic">
+                <img src="images/qingyan.jpg" alt="青岩古镇">
+                <span class="tag">贵阳</span>
+            </div>
+            <div class="body">
+                <h3>青岩古镇</h3>
+                <div class="loc">贵阳市花溪区</div>
+                <p>明代屯堡演变成的石头城，城门、状元府、石板巷道都还在。卤猪脚和米豆腐是必吃。</p>
+                <div class="info"><span>门票约 10 元</span><span>建议半天</span></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="pic">
+                <img src="images/baili-dujuan.jpg" alt="百里杜鹃">
+                <span class="tag">毕节</span>
+            </div>
+            <div class="body">
+                <h3>百里杜鹃</h3>
+                <div class="loc">毕节市大方县</div>
+                <p>天然杜鹃林带绵延百里，花期集中在 3 月下旬到 4 月，是贵州春天最值得专程的一站。</p>
+                <div class="info"><span>门票约 100 元</span><span>建议 1 天</span></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="pic">
+                <img src="images/jiaxiu.jpg" alt="甲秀楼">
+                <span class="tag">贵阳</span>
+            </div>
+            <div class="body">
+                <h3>甲秀楼</h3>
+                <div class="loc">贵阳市南明区</div>
+                <p>贵阳的城市地标，三层阁楼立于南明河中的浮玉桥上。晚上亮灯后在水里有完整倒影。</p>
+                <div class="info"><span>免费</span><span>建议 1 小时</span></div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="pager">
+        <a href="index.html">
+            <span class="arrow">←</span>
+            <div class="p-txt"><em>上一页</em><strong>首页</strong></div>
+        </a>
+        <a class="next" href="food.html">
+            <div class="p-txt"><em>下一页</em><strong>酸辣美食</strong></div>
+            <span class="arrow">→</span>
+        </a>
+    </div>
+
+    <footer>
+        <div class="footer-in">
+            <div>
+                <strong>黔 · 山水食记</strong>
+                <p>一份关于贵州的旅游与美食指南。景点信息、门票与价格为常见区间，出行前请以景区官方公告为准。</p>
+            </div>
+            <div>
+                <strong>推荐节奏</strong>
+                <p>贵阳落地 → 安顺看瀑布 → 荔波看水 → 凯里进苗寨 → 铜仁上梵净山，顺时针一圈约 7 天。</p>
+            </div>
+            <div>
+                <strong>一句话提醒</strong>
+                <p>贵州景点之间车程长，山路多弯道；雨季备防滑鞋，苗寨住宿建议提前订。</p>
+            </div>
+        </div>
+        <div class="copy">贵州旅游美食网站 | 网页设计期末作业</div>
+    </footer>
+
+</body>
+</html>
