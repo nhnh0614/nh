@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>线路与预算 | 黔 · 山水食记</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Microsoft Yahei","PingFang SC",sans-serif;color:#14231e;background:#f6f3ea;line-height:1.75}
+a{text-decoration:none;color:inherit}
+header{position:sticky;top:0;z-index:100;background:rgba(246,243,234,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(20,35,30,.12)}
+.header-inner{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(150deg,#0d3b31,#2f9b82);color:#f6f3ea;display:flex;align-items:center;justify-content:center;font-family:"Songti SC",serif;font-weight:700;font-size:19px}
+.brand-txt strong{font-size:17px;font-family:"Songti SC",serif;letter-spacing:.06em}
+.brand-txt em{display:block;font-style:normal;font-size:10px;letter-spacing:.22em;color:#3c4b44;opacity:.7;line-height:1}
+nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+nav a{padding:7px 14px;border-radius:999px;font-size:14px;color:#3c4b44;transition:.22s}
+nav a:hover{background:rgba(31,111,92,.1);color:#0d3b31}
+nav a.active{background:#0d3b31;color:#f6f3ea}
+
+.section{max-width:1180px;margin:0 auto;padding:56px 20px}
+.eyebrow{display:inline-block;font-size:11.5px;letter-spacing:.26em;color:#1f6f5c;margin-bottom:10px}
+.eyebrow::before{content:"";display:inline-block;width:24px;height:1px;background:#1f6f5c;vertical-align:middle;margin-right:8px;opacity:.7}
+.section h2{font-family:"Songti SC","SimSun",serif;font-size:30px;font-weight:700}
+.section .sub{color:#3c4b44;font-size:14.5px;margin-top:8px}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
+.tab{padding:10px 20px;border:1px solid rgba(20,35,30,.14);border-bottom:none;border-radius:12px 12px 0 0;background:rgba(255,253,247,.6);font-size:14px;color:#3c4b44;cursor:pointer;transition:.2s;font-family:inherit}
+.tab:hover{color:#0d3b31}
+.tab.active{background:#fffdf7;color:#0d3b31;font-weight:700;box-shadow:inset 0 3px 0 #1f6f5c}
+
+.panel{background:#fffdf7;border:1px solid rgba(20,35,30,.12);border-radius:0 16px 16px 16px;padding:28px 26px}
+.panel-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px dashed rgba(20,35,30,.15)}
+.panel-head h3{font-family:"Songti SC",serif;font-size:21px;font-weight:700}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.pill{font-size:12.5px;padding:4px 13px;border-radius:999px;background:rgba(31,111,92,.1);color:#1f6f5c}
+
+.timeline{margin-top:24px;position:relative;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:8px;top:8px;bottom:10px;width:2px;background:linear-gradient(#2f9b82,rgba(47,155,130,.12))}
+.tl-item{position:relative;padding-bottom:24px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{content:"";position:absolute;left:-25px;top:8px;width:10px;height:10px;border-radius:50%;background:#fffdf7;border:2px solid #1f6f5c}
+.tl-day{display:inline-block;font-size:11px;letter-spacing:.16em;color:#bf3b2b;font-weight:700}
+.tl-item h4{font-family:"Songti SC",serif;font-size:16.5px;margin:3px 0 8px}
+.tl-item ul{list-style:none}
+.tl-item li{font-size:13.5px;color:#3c4b44;padding-left:15px;position:relative;line-height:2}
+.tl-item li::before{content:"·";position:absolute;left:4px;color:#1f6f5c;font-weight:900}
+
+.budget{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:26px}
+.form{background:#fffdf7;border:1px solid rgba(20,35,30,.12);border-radius:16px;padding:24px}
+.field{margin-bottom:20px}
+.field:last-child{margin-bottom:0}
+.field label{display:block;font-size:12.5px;letter-spacing:.08em;color:#3c4b44;margin-bottom:9px}
+.seg{display:flex;border:1px solid rgba(20,35,30,.14);border-radius:10px;overflow:hidden}
+.seg button{flex:1;padding:10px 0;font-size:13.5px;color:#3c4b44;background:transparent;border:none;cursor:pointer;font-family:inherit;transition:.2s}
+.seg button:hover{background:rgba(31,111,92,.07)}
+.seg button.active{background:#0d3b31;color:#f6f3ea;font-weight:600}
+
+.stepper{display:inline-flex;align-items:center;border:1px solid rgba(20,35,30,.14);border-radius:10px;overflow:hidden}
+.stepper button{width:42px;height:40px;font-size:18px;color:#0d3b31;background:transparent;border:none;cursor:pointer;transition:.2s}
+.stepper button:hover{background:rgba(31,111,92,.1)}
+.stepper b{min-width:54px;text-align:center;font-size:15px;font-weight:600}
+
+.result{background:#0d3b31;border-radius:16px;padding:26px;color:#f6f3ea}
+.r-label{font-size:12px;letter-spacing:.16em;opacity:.72}
+.r-total{font-family:"Songti SC",serif;font-size:40px;color:#f0d38b;line-height:1.25;margin:4px 0 2px}
+.r-per{font-size:13px;opacity:.82}
+.bars{margin-top:22px;display:flex;flex-direction:column;gap:13px}
+.bar-row{display:flex;flex-direction:column;gap:6px}
+.bar-top{display:flex;justify-content:space-between;font-size:12.5px}
+.bar-top span:last-child{color:#f0d38b}
+.bar-track{height:6px;border-radius:4px;background:rgba(246,243,234,.16);overflow:hidden}
+.bar-track i{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,#f0d38b,#e0a05a);transition:width .6s ease}
+
+.pager{max-width:1180px;margin:0 auto;padding:0 20px 56px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pager a{display:flex;align-items:center;gap:14px;background:#fffdf7;border:1px solid rgba(20,35,30,.12);border-radius:16px;padding:18px 20px;transition:.28s}
+.pager a:hover{border-color:#2f9b82;transform:translateY(-3px);box-shadow:0 16px 30px -20px rgba(13,59,49,.7)}
+.pager .arrow{font-size:20px;color:#1f6f5c;line-height:1}
+.pager .p-txt{display:flex;flex-direction:column;line-height:1.5}
+.pager .p-txt em{font-style:normal;font-size:11.5px;letter-spacing:.18em;color:#7a8781}
+.pager .p-txt strong{font-family:"Songti SC",serif;font-size:16px}
+.pager .next{justify-content:flex-end;text-align:right}
+
+footer{background:#0d3b31;color:rgba(246,243,234,.8);padding:34px 0 24px}
+.footer-in{max-width:1180px;margin:0 auto;padding:0 20px;display:flex;gap:26px;flex-wrap:wrap;justify-content:space-between}
+.footer-in div{max-width:280px}
+.footer-in strong{display:block;color:#f6f3ea;font-family:"Songti SC",serif;font-size:16px;margin-bottom:8px}
+.footer-in p{font-size:12.5px;line-height:1.9}
+.copy{text-align:center;font-size:11.5px;opacity:.6;margin-top:22px;padding-top:16px;border-top:1px solid rgba(246,243,234,.14)}
+
+@media (max-width:900px){
+  nav{width:100%;margin-left:0}
+  .budget{grid-template-columns:1fr}
+  .panel{padding:22px 18px}
+  .section h2{font-size:25px}
+  .section{padding:36px 20px}
+  .pills{margin-left:0}
+}
+@media (max-width:640px){ .pager{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <a class="brand" href="index.html">
+                <div class="brand-mark">黔</div>
+                <div class="brand-txt">
+                    <strong>山水食记</strong>
+                    <em>GUIZHOU</em>
+                </div>
+            </a>
+            <nav>
+                <a href="index.html">首页</a>
+                <a href="scenery.html">山水景点</a>
+                <a href="food.html">酸辣美食</a>
+                <a href="route.html" class="active">线路推荐</a>
+                <a href="guide.html">出行攻略</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="section">
+        <span class="eyebrow">ITINERARY</span>
+        <h2>线路与预算</h2>
+        <p class="sub">三条成熟动线，覆盖山水、村寨与城市味道。</p>
+
+        <div class="tabs" id="tabs"></div>
+        <div class="panel" id="panel"></div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+        <span class="eyebrow">CALCULATOR</span>
+        <h2>算一算这趟要花多少钱</h2>
+        <p class="sub">按天数、人数与住宿档次估算，含交通、住宿、门票与餐饮，不含往返大交通。</p>
+
+        <div class="budget">
+            <div class="form">
+                <div class="field">
+                    <label>行程天数</label>
+                    <div class="seg" id="daySeg">
+                        <button data-day="3" class="active">3 天</button>
+                        <button data-day="5">5 天</button>
+                        <button data-day="7">7 天</button>
+                    </div>
+                </div>
+                <div class="field">
+                    <label>出行人数</label>
+                    <div class="stepper">
+                        <button id="minus">−</button>
+                        <b id="peopleNum">2</b>
+                        <button id="plus">＋</button>
+                    </div>
+                </div>
+                <div class="field">
+                    <label>住宿与餐饮档次</label>
+                    <div class="seg" id="levelSeg">
+                        <button data-level="0" class="active">经济</button>
+                        <button data-level="1">舒适</button>
+                        <button data-level="2">品质</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result">
+                <span class="r-label">预估总花费</span>
+                <div class="r-total" id="totalNum">¥0</div>
+                <span class="r-per" id="perNum">人均 ¥0</span>
+                <div class="bars" id="bars"></div>
+            </div>
+        </div>
+    </section>
+
+    <div class="pager">
+        <a href="food.html">
+            <span class="arrow">←</span>
+            <div class="p-txt"><em>上一页</em><strong>酸辣美食</strong></div>
+        </a>
+        <a class="next" href="guide.html">
+            <div class="p-txt"><em>下一页</em><strong>出行攻略</strong></div>
+            <span class="arrow">→</span>
+        </a>
+    </div>
+
+    <footer>
+        <div class="footer-in">
+            <div>
+                <strong>黔 · 山水食记</strong>
+                <p>一份关于贵州的旅游与美食指南。景点信息、门票与价格为常见区间，出行前请以景区官方公告为准。</p>
+            </div>
+            <div>
+                <strong>推荐节奏</strong>
+                <p>贵阳落地 → 安顺看瀑布 → 荔波看水 → 凯里进苗寨 → 铜仁上梵净山，顺时针一圈约 7 天。</p>
+            </div>
+            <div>
+                <strong>一句话提醒</strong>
+                <p>贵州景点之间车程长，山路多弯道；雨季备防滑鞋，苗寨住宿建议提前订。</p>
+            </div>
+        </div>
+        <div class="copy">贵州旅游美食网站 | 网页设计期末作业</div>
+    </footer>
+
+    <script>
+        var routes = [
+            {
+                name: '周末 3 日 · 贵阳周边', dur: '3 天 2 晚', fit: '第一次来 / 时间紧', budget: '800–1200 元 / 人',
+                days: [
+                    { d: 'D1', t: '贵阳市区 · 城市与味道', items: ['甲秀楼、南明河畔散步', '二七路小吃街：肠旺面、丝娃娃、豆腐圆子', '晚上看甲秀楼灯光倒影'] },
+                    { d: 'D2', t: '黄果树瀑布一日', items: ['上午大瀑布 + 水帘洞', '下午天星桥石林', '返回贵阳约 2 小时车程'] },
+                    { d: 'D3', t: '青岩古镇半日', items: ['城门牌坊、状元府、古巷道', '午餐卤猪脚 + 米豆腐', '下午返程'] }
+                ]
+            },
+            {
+                name: '经典 5 日 · 山水与苗寨', dur: '5 天 4 晚', fit: '主流选择 / 性价比高', budget: '1800–2600 元 / 人',
+                days: [
+                    { d: 'D1', t: '贵阳落地', items: ['市区休整，甲秀楼夜景', '小吃街扫街'] },
+                    { d: 'D2', t: '安顺 · 黄果树', items: ['大瀑布 + 陡坡塘 + 天星桥', '宿安顺，或返回贵阳'] },
+                    { d: 'D3', t: '荔波 · 小七孔', items: ['七孔古桥、68 级跌水', '卧龙潭、鸳鸯湖', '宿荔波县城'] },
+                    { d: 'D4', t: '凯里 · 西江千户苗寨', items: ['进寨看苗族歌舞', '长桌宴、银饰手作', '观景台看万家灯火'] },
+                    { d: 'D5', t: '返回贵阳', items: ['苗寨晨雾', '返程，途中可停青岩古镇'] }
+                ]
+            },
+            {
+                name: '深度 7 日 · 环线全景', dur: '7 天 6 晚', fit: '假期充足 / 摄影党', budget: '2800–4200 元 / 人',
+                days: [
+                    { d: 'D1', t: '贵阳', items: ['甲秀楼、市区美食'] },
+                    { d: 'D2', t: '安顺 · 黄果树', items: ['大瀑布、陡坡塘、天星桥三景区全天'] },
+                    { d: 'D3', t: '毕节 · 织金洞', items: ['溶洞地心之旅', '宿毕节或返安顺'] },
+                    { d: 'D4', t: '荔波 · 小七孔', items: ['大小七孔全天', '宿荔波'] },
+                    { d: 'D5', t: '西江千户苗寨', items: ['苗寨深度体验', '夜景拍摄'] },
+                    { d: 'D6', t: '镇远古镇', items: ['舞阳河、青龙洞', '夜游古镇'] },
+                    { d: 'D7', t: '铜仁 · 梵净山', items: ['蘑菇石、红云金顶', '下午返程'] }
+                ]
+            }
+        ];
+
+        var curRoute = 0;
+
+        function renderTabs() {
+            var html = '';
+            for (var i = 0; i < routes.length; i++) {
+                html += '<button class="tab' + (i === curRoute ? ' active' : '') + '" data-i="' + i + '">' + routes[i].name + '</button>';
+            }
+            document.getElementById('tabs').innerHTML = html;
+        }
+
+        function renderPanel() {
+            var r = routes[curRoute];
+            var html = '';
+            html += '<div class="panel-head">';
+            html += '<h3>' + r.name + '</h3>';
+            html += '<div class="pills">';
+            html += '<span class="pill">' + r.dur + '</span>';
+            html += '<span class="pill">' + r.fit + '</span>';
+            html += '<span class="pill">' + r.budget + '</span>';
+            html += '</div></div>';
+            html += '<div class="timeline">';
+            for (var i = 0; i < r.days.length; i++) {
+                var day = r.days[i];
+                html += '<div class="tl-item">';
+                html += '<span class="tl-day">' + day.d + '</span>';
+                html += '<h4>' + day.t + '</h4><ul>';
+                for (var j = 0; j < day.items.length; j++) {
+                    html += '<li>' + day.items[j] + '</li>';
+                }
+                html += '</ul></div>';
+            }
+            html += '</div>';
+            document.getElementById('panel').innerHTML = html;
+        }
+
+        document.getElementById('tabs').addEventListener('click', function (e) {
+            var btn = e.target.closest('.tab');
+            if (!btn) return;
+            curRoute = parseInt(btn.getAttribute('data-i'), 10);
+            renderTabs();
+            renderPanel();
+        });
+
+        var levels = [
+            { stay: 140, food: 70, traffic: 70 },
+            { stay: 320, food: 150, traffic: 120 },
+            { stay: 620, food: 280, traffic: 200 }
+        ];
+        var ticketPerDay = 110;
+        var days = 3;
+        var people = 2;
+        var level = 0;
+
+        function money(n) {
+            return '¥' + Math.round(n).toLocaleString('zh-CN');
+        }
+
+        function calc() {
+            var cfg = levels[level];
+            var stay = cfg.stay * Math.max(0, days - 1) * people;
+            var food = cfg.food * days * people;
+            var traffic = cfg.traffic * days * people;
+            var ticket = ticketPerDay * days * people;
+            var total = stay + food + traffic + ticket;
+
+            document.getElementById('totalNum').textContent = money(total);
+            document.getElementById('perNum').textContent = '人均 ' + money(total / people) + ' · ' + days + ' 天 · ' + people + ' 人';
+
+            var rows = [['住宿', stay], ['餐饮', food], ['交通', traffic], ['门票', ticket]];
+            var html = '';
+            for (var i = 0; i < rows.length; i++) {
+                var pct = total > 0 ? Math.round(rows[i][1] / total * 100) : 0;
+                html += '<div class="bar-row">';
+                html += '<div class="bar-top"><span>' + rows[i][0] + '</span><span>' + money(rows[i][1]) + ' · ' + pct + '%</span></div>';
+                html += '<div class="bar-track"><i style="width:' + pct + '%"></i></div>';
+                html += '</div>';
+            }
+            document.getElementById('bars').innerHTML = html;
+        }
+
+        document.getElementById('daySeg').addEventListener('click', function (e) {
+            var btn = e.target.closest('button[data-day]');
+            if (!btn) return;
+            days = parseInt(btn.getAttribute('data-day'), 10);
+            var all = this.querySelectorAll('button');
+            for (var i = 0; i < all.length; i++) { all[i].className = all[i] === btn ? 'active' : ''; }
+            calc();
+        });
+
+        document.getElementById('levelSeg').addEventListener('click', function (e) {
+            var btn = e.target.closest('button[data-level]');
+            if (!btn) return;
+            level = parseInt(btn.getAttribute('data-level'), 10);
+            var all = this.querySelectorAll('button');
+            for (var i = 0; i < all.length; i++) { all[i].className = all[i] === btn ? 'active' : ''; }
+            calc();
+        });
+
+        document.getElementById('plus').addEventListener('click', function () {
+            if (people < 10) {
+                people++;
+                document.getElementById('peopleNum').textContent = people;
+                calc();
+            }
+        });
+
+        document.getElementById('minus').addEventListener('click', function () {
+            if (people > 1) {
+                people--;
+                document.getElementById('peopleNum').textContent = people;
+                calc();
+            }
+        });
+
+        renderTabs();
+        renderPanel();
+        calc();
+    </script>
+
+</body>
+</html>

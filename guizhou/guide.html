@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>出行攻略 | 黔 · 山水食记</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Microsoft Yahei","PingFang SC",sans-serif;color:#14231e;background:#f6f3ea;line-height:1.75}
+a{text-decoration:none;color:inherit}
+header{position:sticky;top:0;z-index:100;background:rgba(246,243,234,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(20,35,30,.12)}
+.header-inner{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(150deg,#0d3b31,#2f9b82);color:#f6f3ea;display:flex;align-items:center;justify-content:center;font-family:"Songti SC",serif;font-weight:700;font-size:19px}
+.brand-txt strong{font-size:17px;font-family:"Songti SC",serif;letter-spacing:.06em}
+.brand-txt em{display:block;font-style:normal;font-size:10px;letter-spacing:.22em;color:#3c4b44;opacity:.7;line-height:1}
+nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+nav a{padding:7px 14px;border-radius:999px;font-size:14px;color:#3c4b44;transition:.22s}
+nav a:hover{background:rgba(31,111,92,.1);color:#0d3b31}
+nav a.active{background:#0d3b31;color:#f6f3ea}
+
+.page-head{max-width:1180px;margin:0 auto;padding:52px 20px 8px}
+.eyebrow{display:inline-block;font-size:11.5px;letter-spacing:.26em;color:#1f6f5c;margin-bottom:10px}
+.eyebrow::before{content:"";display:inline-block;width:24px;height:1px;background:#1f6f5c;vertical-align:middle;margin-right:8px;opacity:.7}
+.page-head h1{font-family:"Songti SC","SimSun",serif;font-size:36px;font-weight:700}
+.page-head p{color:#3c4b44;font-size:14.5px;margin-top:8px;max-width:640px}
+
+.section{max-width:1180px;margin:0 auto;padding:40px 20px 8px}
+.section h2{font-family:"Songti SC",serif;font-size:26px}
+
+.chart{background:#fffdf7;border:1px solid rgba(20,35,30,.12);border-radius:18px;padding:26px 22px 18px;margin-top:20px}
+.chart-bars{display:grid;grid-template-columns:repeat(12,1fr);gap:10px;align-items:end;height:190px}
+.bar{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:8px;cursor:pointer}
+.bar i{display:block;width:100%;max-width:34px;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,#2f9b82,#1f6f5c);transition:.35s;align-self:center}
+.bar:hover i{background:linear-gradient(180deg,#f0d38b,#c0952f)}
+.bar span{font-size:11.5px;color:#7a8781}
+.bar em{font-style:normal;font-size:11px;color:#c0952f;opacity:0;transition:.25s}
+.bar:hover em{opacity:1}
+.legend{margin-top:14px;font-size:12.5px;color:#7a8781;display:flex;gap:18px;flex-wrap:wrap}
+
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}
+.tipcard{background:#fffdf7;border:1px solid rgba(20,35,30,.12);border-radius:16px;padding:22px 20px;transition:.3s}
+.tipcard:hover{transform:translateY(-4px);border-color:#2f9b82;box-shadow:0 20px 34px -26px rgba(13,59,49,.8)}
+.tipcard b{font-family:"Songti SC",serif;font-size:16px;display:block}
+.tipcard .k{font-size:11px;letter-spacing:.2em;color:#c0952f}
+.tipcard p{font-size:13px;color:#3c4b44;margin-top:8px}
+
+.faq{margin-top:18px}
+.faq-item{background:#fffdf7;border:1px solid rgba(20,35,30,.12);border-radius:14px;margin-bottom:10px;overflow:hidden;transition:.28s}
+.faq-item[open]{border-color:#2f9b82;box-shadow:0 16px 30px -26px rgba(13,59,49,.8)}
+.faq-item summary{list-style:none;cursor:pointer;padding:17px 20px;display:flex;align-items:center;gap:14px;font-family:"Songti SC",serif;font-size:16px}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item .no{font-family:"Songti SC",serif;font-size:12px;color:#c0952f;letter-spacing:.14em}
+.faq-item .sign{margin-left:auto;width:24px;height:24px;border-radius:50%;border:1px solid rgba(20,35,30,.2);display:flex;align-items:center;justify-content:center;font-size:15px;color:#1f6f5c;transition:.3s}
+.faq-item[open] .sign{transform:rotate(45deg);background:#0d3b31;border-color:#0d3b31;color:#f0d38b}
+.faq-item .ans{padding:0 20px 20px 46px;font-size:13.5px;color:#3c4b44;line-height:1.95}
+
+.pager{max-width:1180px;margin:0 auto;padding:28px 20px 56px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pager a{display:flex;align-items:center;gap:14px;background:#fffdf7;border:1px solid rgba(20,35,30,.12);border-radius:16px;padding:18px 20px;transition:.28s}
+.pager a:hover{border-color:#2f9b82;transform:translateY(-3px);box-shadow:0 16px 30px -20px rgba(13,59,49,.7)}
+.pager .arrow{font-size:20px;color:#1f6f5c;line-height:1}
+.pager .p-txt{display:flex;flex-direction:column;line-height:1.5}
+.pager .p-txt em{font-style:normal;font-size:11.5px;letter-spacing:.18em;color:#7a8781}
+.pager .p-txt strong{font-family:"Songti SC",serif;font-size:16px}
+.pager .next{justify-content:flex-end;text-align:right}
+
+footer{background:#0d3b31;color:rgba(246,243,234,.8);padding:34px 0 24px}
+.footer-in{max-width:1180px;margin:0 auto;padding:0 20px;display:flex;gap:26px;flex-wrap:wrap;justify-content:space-between}
+.footer-in div{max-width:280px}
+.footer-in strong{display:block;color:#f6f3ea;font-family:"Songti SC",serif;font-size:16px;margin-bottom:8px}
+.footer-in p{font-size:12.5px;line-height:1.9}
+.copy{text-align:center;font-size:11.5px;opacity:.6;margin-top:22px;padding-top:16px;border-top:1px solid rgba(246,243,234,.14)}
+
+@media (max-width:900px){
+  nav{width:100%;margin-left:0}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .chart-bars{grid-template-columns:repeat(6,1fr);height:auto;gap:14px 10px}
+  .bar{height:110px}
+  .page-head h1{font-size:28px}
+  .section h2{font-size:22px}
+}
+@media (max-width:620px){
+  .cards{grid-template-columns:1fr}
+  .pager{grid-template-columns:1fr}
+  .faq-item .ans{padding-left:20px}
+}
+</style>
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <a class="brand" href="index.html">
+                <div class="brand-mark">黔</div>
+                <div class="brand-txt">
+                    <strong>山水食记</strong>
+                    <em>GUIZHOU</em>
+                </div>
+            </a>
+            <nav>
+                <a href="index.html">首页</a>
+                <a href="scenery.html">山水景点</a>
+                <a href="food.html">酸辣美食</a>
+                <a href="route.html">线路推荐</a>
+                <a href="guide.html" class="active">出行攻略</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="page-head">
+        <span class="eyebrow">TRAVEL GUIDE</span>
+        <h1>出行攻略与常见问题</h1>
+        <p>什么时候来、怎么落地、省内怎么移动、吃什么要注意什么，先看这一页再订票。</p>
+    </div>
+
+    <section class="section">
+        <h2>一年十二个月，哪个月最合适</h2>
+        <div class="chart">
+            <div class="chart-bars" id="chartBars"></div>
+            <div class="legend">
+                <span>· 柱越高表示越适合出行（综合气温、水量、花期与路况）</span>
+                <span>· 鼠标移到柱子上看月份建议</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>四件先搞清楚的事</h2>
+        <div class="cards">
+            <div class="tipcard">
+                <span class="k">SEASON</span>
+                <b>最佳季节</b>
+                <p>4–10 月最舒服。3–4 月看百里杜鹃，6–8 月瀑布水量最大，9–10 月天高云淡最适合拍照。</p>
+            </div>
+            <div class="tipcard">
+                <span class="k">TRANSPORT</span>
+                <b>交通方式</b>
+                <p>落地贵阳龙洞堡机场，高铁到贵阳北最快。省内景点分散，建议高铁 + 包车或自驾。</p>
+            </div>
+            <div class="tipcard">
+                <span class="k">TICKET</span>
+                <b>门票预约</b>
+                <p>黄果树、梵净山、小七孔旺季都要提前 1–3 天在公众号实名预约，梵净山限流最严。</p>
+            </div>
+            <div class="tipcard">
+                <span class="k">PACKING</span>
+                <b>必备装备</b>
+                <p>防滑徒步鞋、雨具、薄外套（山上温差大）、防晒、肠胃药，山区信号弱建议下离线地图。</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="padding-bottom:0">
+        <h2>常见问题</h2>
+        <div class="faq">
+
+            <details class="faq-item">
+                <summary><span class="no">01</span>什么时候来最合适？<span class="sign">+</span></summary>
+                <div class="ans">3–4 月是百里杜鹃花期，人少景美；6–8 月避暑旺季，瀑布水量最大但人也最多；9–10 月天高云淡，最适合拍照。冬季人少，但梵净山可能结冰封山。</div>
+            </details>
+
+            <details class="faq-item">
+                <summary><span class="no">02</span>怎么到贵州？落地哪个机场？<span class="sign">+</span></summary>
+                <div class="ans">首选贵阳龙洞堡机场，航班最多、价格通常最低。高铁可到贵阳北站、贵阳东站。如果只玩黔东南，也可以直飞凯里黄平机场；要上梵净山可考虑铜仁凤凰机场。</div>
+            </details>
+
+            <details class="faq-item">
+                <summary><span class="no">03</span>省内怎么移动？需要自驾吗？<span class="sign">+</span></summary>
+                <div class="ans">贵州山路多、景点分散，纯公共交通耗时长。推荐组合：城市之间坐高铁或大巴，落地景区找包车或拼车。自驾更自由，但连续盘山路对新手不友好，雨季尤其注意落石。</div>
+            </details>
+
+            <details class="faq-item">
+                <summary><span class="no">04</span>门票需要提前预约吗？<span class="sign">+</span></summary>
+                <div class="ans">旺季一定要。黄果树、荔波小七孔、梵净山、西江千户苗寨都有官方公众号，实名预约购票。梵净山每天限流，节假日往往提前几天就约满，建议定好行程就去约。</div>
+            </details>
+
+            <details class="faq-item">
+                <summary><span class="no">05</span>贵州美食会不会很辣？<span class="sign">+</span></summary>
+                <div class="ans">贵州是"酸辣"，不是川湘那种干辣。酸汤是发酵的米汤酸，很开胃；辣主要是糍粑辣椒和糊辣椒的香辣。不能吃辣可以点菜时说"不要辣"，酸汤鱼、丝娃娃本身接受度都很高。折耳根（鱼腥草）味道特殊，第一次建议少量尝试。</div>
+            </details>
+
+            <details class="faq-item">
+                <summary><span class="no">06</span>要带什么装备？<span class="sign">+</span></summary>
+                <div class="ans">防滑徒步鞋（小七孔、黄果树水汽重，路面湿滑）、轻便雨衣、薄外套或冲锋衣（梵净山顶温差可达 10℃）、防晒霜、充电宝、常用肠胃药。山区信号弱，提前下载离线地图。</div>
+            </details>
+
+            <details class="faq-item">
+                <summary><span class="no">07</span>有哪些容易踩的坑？<span class="sign">+</span></summary>
+                <div class="ans">① 别把行程排太满，山路车程比地图上看着久；② 苗寨、古镇内的"表演套餐"先问价；③ 景区门口的"低价一日游"多为购物团；④ 雨季注意景区临时关闭公告；⑤ 旺季住宿一定要提前订，苗寨观景房尤其紧张。</div>
+            </details>
+
+        </div>
+    </section>
+
+    <div class="pager">
+        <a href="route.html">
+            <span class="arrow">←</span>
+            <div class="p-txt"><em>上一页</em><strong>线路推荐</strong></div>
+        </a>
+        <a class="next" href="index.html">
+            <div class="p-txt"><em>下一页</em><strong>返回首页</strong></div>
+            <span class="arrow">→</span>
+        </a>
+    </div>
+
+    <footer>
+        <div class="footer-in">
+            <div>
+                <strong>黔 · 山水食记</strong>
+                <p>一份关于贵州的旅游与美食指南。景点信息、门票与价格为常见区间，出行前请以景区官方公告为准。</p>
+            </div>
+            <div>
+                <strong>推荐节奏</strong>
+                <p>贵阳落地 → 安顺看瀑布 → 荔波看水 → 凯里进苗寨 → 铜仁上梵净山，顺时针一圈约 7 天。</p>
+            </div>
+            <div>
+                <strong>一句话提醒</strong>
+                <p>贵州景点之间车程长，山路多弯道；雨季备防滑鞋，苗寨住宿建议提前订。</p>
+            </div>
+        </div>
+        <div class="copy">贵州旅游美食网站 | 网页设计期末作业</div>
+    </footer>
+
+    <script>
+        var seasonVals = [42, 55, 82, 96, 92, 80, 74, 82, 90, 95, 78, 48];
+        var seasonTips = [
+            '1 月 · 淡季，梵净山可能结冰',
+            '2 月 · 春节人多，价格上浮',
+            '3 月 · 百里杜鹃陆续开花',
+            '4 月 · 花期满开，最佳月份',
+            '5 月 · 气温舒服，水量渐大',
+            '6 月 · 雨季开始，瀑布壮观',
+            '7 月 · 避暑旺季，人最多',
+            '8 月 · 水量最大，注意阵雨',
+            '9 月 · 天高云淡，适合拍照',
+            '10 月 · 秋色最好，气候宜人',
+            '11 月 · 人少价低，早晚偏凉',
+            '12 月 · 淡季，山区湿冷'
+        ];
+
+        var html = '';
+        for (var i = 0; i < seasonVals.length; i++) {
+            html += '<div class="bar" title="' + seasonTips[i] + '">';
+            html += '<em>' + seasonVals[i] + '</em>';
+            html += '<i style="height:' + seasonVals[i] + '%"></i>';
+            html += '<span>' + (i + 1) + '月</span>';
+            html += '</div>';
+        }
+        document.getElementById('chartBars').innerHTML = html;
+    </script>
+
+</body>
+</html>
